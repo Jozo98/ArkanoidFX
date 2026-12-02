@@ -1,10 +1,14 @@
 package entity;
 
+import audio.AudioManager;
 import main.GamePanel;
 import main.KeyHandler;
 import utility.KollisionsChecker;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+
+import static main.Config.screenWidth;
+import static main.Config.tileSize;
 
 public class Ball extends Entitaet {
 
@@ -14,14 +18,17 @@ public class Ball extends Entitaet {
     private double richtung;
     private Spieler spieler;
     private KollisionsChecker kollisionsChecker;
+    private final AudioManager audio;
     private boolean startBall;
 
-    public Ball(GamePanel gp, KeyHandler keyH, Spieler spieler, KollisionsChecker kollisionsChecker) {
+    public Ball(GamePanel gp, KeyHandler keyH, Spieler spieler, KollisionsChecker kollisionsChecker,
+                AudioManager audio) {
 
         this.gp = gp;
         this.keyH = keyH;
         this.spieler = spieler;
         this.kollisionsChecker = kollisionsChecker;
+        this.audio = audio;
 
         setDefaultValues();
     }
@@ -62,7 +69,7 @@ public class Ball extends Entitaet {
     public void pruefeKollisionBallBildschirm() {
         if (kollisionsChecker.trefferBildschirmLinksRechts(this)) {
             richtung = Math.PI - richtung;
-            x = Math.max(0, Math.min(gp.screenWidth - gp.tileSize * 2 - size, x));
+            x = Math.max(0, Math.min(screenWidth - tileSize * 2 - size, x));
         }
         if (kollisionsChecker.trefferBildschirmOben(this)) {
             richtung = -richtung;
@@ -87,7 +94,7 @@ public class Ball extends Entitaet {
             }
             korrigiereBallrichtung();
         }
-        gp.playSE(6);
+        audio.playBallBounce();
     }
 
     public int pruefeKollisionBallSteine() {
@@ -100,8 +107,8 @@ public class Ball extends Entitaet {
         } else {
             richtung = -richtung;
         }
-        gp.stopMusic();
-        gp.playSE(7);
+        audio.stopMusic();
+        audio.playBrickHit();
         return steinIndex;
     }
 

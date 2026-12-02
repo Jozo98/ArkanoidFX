@@ -1,6 +1,5 @@
 package entity;
 
-import javafx.scene.paint.Color;
 import main.GamePanel;
 import main.KeyHandler;
 import javafx.scene.canvas.GraphicsContext;

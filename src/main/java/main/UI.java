@@ -7,6 +7,8 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
+import static main.Config.*;
+
 public class UI {
 
     private GamePanel gp;
@@ -61,13 +63,13 @@ public class UI {
 
     public void drawMenu() {
         gc.setFill(Color.BLUE);
-        gc.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+        gc.fillRect(0, 0, screenWidth, screenHeight);
 
         gc.setFont(Font.font("System", FontWeight.BOLD, 96));
         String text = "Arkanoid";
 
         double x = getCenterX(text);
-        double y = gp.tileSize * 3;
+        double y = tileSize * 3;
 
         gc.setFill(Color.BLACK);
         gc.fillText(text, x, y);
@@ -78,27 +80,27 @@ public class UI {
         gc.setFont(Font.font("System", FontWeight.BOLD, 40));
         text = "NEW GAME";
         x = getCenterX(text);
-        y += gp.tileSize * 2;
+        y += tileSize * 2;
         gc.fillText(text, x, y);
         if (menuNum == 0) {
-            gc.fillText(">", x - gp.tileSize, y);
+            gc.fillText(">", x - tileSize, y);
         }
 
         text = "LOAD GAME";
         x = getCenterX(text);
-        y += gp.tileSize + gp.tileSize / 2.0;
+        y += tileSize + tileSize / 2.0;
         gc.fillText(text, x, y);
         if (menuNum == 1) {
-            gc.fillText(">", x - gp.tileSize, y);
+            gc.fillText(">", x - tileSize, y);
 
         }
 
         text = "QUIT GAME";
         x = getCenterX(text);
-        y += gp.tileSize + gp.tileSize / 2.0;
+        y += tileSize + tileSize / 2.0;
         gc.fillText(text, x, y);
         if (menuNum == 2) {
-            gc.fillText(">", x - gp.tileSize, y);
+            gc.fillText(">", x - tileSize, y);
         }
     }
 
@@ -106,7 +108,7 @@ public class UI {
         Text helper = new Text(text);
         helper.setFont(gc.getFont());
         double length = helper.getLayoutBounds().getWidth();
-        return (gp.screenWidth - length) / 2;
+        return (screenWidth - length) / 2;
     }
 
     public void drawHUD() {
@@ -114,35 +116,49 @@ public class UI {
             ball1 = new Image(getClass().getResourceAsStream("/Ball.png"));
         }
 
-        int ballSize = gp.tileSize / 2;
+        int ballSize = tileSize / 2;
         int startX = 0;
-        int y = gp.tileSize * 15 + gp.tileSize / 2;
+        int y = tileSize * 15 + tileSize / 2;
 
         for (int i = 0; i < gp.game.getLeben(); i++) {
             gc.drawImage(ball1, startX + i * ballSize, y, ballSize, ballSize);
         }
         gc.setFill(Color.SILVER);
-        gc.fillRect(gp.screenWidth - gp.tileSize * 4, 0, 5, gp.screenHeight);
+        gc.fillRect(screenWidth - tileSize * 4, 0, 5, screenHeight);
     }
 
     public void drawScore() {
-        String text = String.valueOf(gp.game.score);
-        int x = gp.screenWidth - gp.tileSize / 2 * 7;
-        int y = gp.tileSize * 2;
+        String text = "Highscore";
+        int x = screenWidth - tileSize / 2 * 7;
+        int y = tileSize * 2;
         gc.setFill(Color.WHITE);
-
         gc.setFont(Font.font("System", FontWeight.BOLD, 20));
+        gc.fillText(text, x, y);
+
+        x += tileSize / 2;
+        y += tileSize / 2;
+        text = String.valueOf(gp.game.getHighscore());
+        gc.fillText(text, x, y);
+
+        text = "Score";
+        x = screenWidth - tileSize / 2 * 7;
+        y += tileSize * 2;
+        gc.fillText(text, x, y);
+
+        text = String.valueOf(gp.game.score);
+        x += tileSize / 2;
+        y += tileSize / 2;
         gc.fillText(text, x, y);
     }
 
     public void drawGameOver() {
         gc.setFill(Color.RED);
-        gc.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+        gc.fillRect(0, 0, screenWidth, screenHeight);
         gc.setFill(Color.BLACK);
         gc.setFont(Font.font("System", FontWeight.BOLD, 96));
         String text = "Game Over";
         double x = getCenterX(text);
-        double y = gp.tileSize * 5;
+        double y = tileSize * 5;
         gc.fillText(text, x, y);
         gc.setFill(Color.WHITE);
         gc.fillText(text, x + 5, y + 5);
@@ -150,19 +166,19 @@ public class UI {
         gc.setFont(Font.font("System", FontWeight.BOLD, 40));
         text = "TRY AGAIN";
         x = getCenterX(text);
-        y += gp.tileSize * 2;
+        y += tileSize * 2;
         gc.fillText(text, x, y);
         if (menuNum == 0) {
-            gc.fillText(">", x - gp.tileSize, y);
+            gc.fillText(">", x - tileSize, y);
         }
 
         gc.setFont(Font.font("System", FontWeight.BOLD, 40));
         text = "BACK TO MENU";
         x = getCenterX(text);
-        y += gp.tileSize * 2;
+        y += tileSize * 2;
         gc.fillText(text, x, y);
         if (menuNum == 1) {
-            gc.fillText(">", x - gp.tileSize, y);
+            gc.fillText(">", x - tileSize, y);
         }
     }
 

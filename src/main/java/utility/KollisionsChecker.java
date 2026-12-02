@@ -7,6 +7,9 @@ import javafx.geometry.Rectangle2D;
 
 import java.util.ArrayList;
 
+import static main.Config.screenWidth;
+import static main.Config.tileSize;
+
 public class KollisionsChecker {
 
     GamePanel gp;
@@ -22,7 +25,7 @@ public class KollisionsChecker {
     }
 
     public boolean trefferBildschirmLinksRechts(Ball ball) {
-        return ball.getPositionX() < 0 || ball.getPositionX() + ball.getSize() > gp.screenWidth - gp.tileSize * 4;
+        return ball.getPositionX() < 0 || ball.getPositionX() + ball.getSize() > screenWidth - tileSize * 4;
     }
 
     public boolean trefferBildschirmOben(Ball ball) {
@@ -36,7 +39,7 @@ public class KollisionsChecker {
                 spieler.getPositionX(),
                 spieler.getPositionY(),
                 spieler.getWidth(),
-                gp.tileSize / 2
+                tileSize / 2
         );
 
         return ballRect.intersects(playerRect);
@@ -46,7 +49,7 @@ public class KollisionsChecker {
         int overlapLeft = (ball.getPositionX() + ball.getSize() / 2)  - spieler.getPositionX() + ball.getSize();
         int overlapRight = (spieler.getPositionX() + spieler.getWidth()) - ball.getPositionX();
         int overlapTop = (ball.getPositionY() + ball.getSize() / 2) - spieler.getPositionY() + ball.getSize();
-        int overlapBottom = (spieler.getPositionY() + gp.tileSize / 2) - ball.getPositionY();
+        int overlapBottom = (spieler.getPositionY() + tileSize / 2) - ball.getPositionY();
 
         int minOverlap = Math.min(Math.min(overlapLeft, overlapRight),
                 Math.min(overlapTop, overlapBottom));
@@ -70,7 +73,7 @@ public class KollisionsChecker {
     public int ballKollidiertMitStein(Ball ball) {
         int i = 0;
         for (Stein stein : steine) {
-            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), gp.tileSize, gp.tileSize / 2);
+            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), tileSize, tileSize / 2);
             Rectangle2D ballRect = new Rectangle2D(ball.getPositionX(), ball.getPositionY(), ball.getSize(), ball.getSize());
             if (ballRect.intersects(steinRect)) {
                 return i;
@@ -84,9 +87,9 @@ public class KollisionsChecker {
         Stein stein = steine.get(steinIndex);
 
         int overlapLeft = (ball.getPositionX() + ball.getSize() / 2)  - stein.getPositionX();
-        int overlapRight = (stein.getPositionX() + gp.tileSize) - ball.getPositionX() - ball.getSize() / 2;
+        int overlapRight = (stein.getPositionX() + tileSize) - ball.getPositionX() - ball.getSize() / 2;
         int overlapTop = (ball.getPositionY() + ball.getSize() / 2) - stein.getPositionY();
-        int overlapBottom = (stein.getPositionY() + gp.tileSize / 2) - ball.getPositionY() - ball.getSize() / 2;
+        int overlapBottom = (stein.getPositionY() + tileSize / 2) - ball.getPositionY() - ball.getSize() / 2;
 
         int minOverlap = Math.min(Math.min(overlapLeft, overlapRight),
                 Math.min(overlapTop, overlapBottom));
@@ -107,8 +110,8 @@ public class KollisionsChecker {
     }
 
     public boolean powerUpKollidiertMitSpieler(PowerUp powerUp) {
-        Rectangle2D powerUpRect = new Rectangle2D(powerUp.getPositionX(), powerUp.getPositionY(), gp.tileSize / 2, gp.tileSize / 2);
-        Rectangle2D spielerRect = new Rectangle2D(spieler.getPositionX(), spieler.getPositionY(), spieler.getWidth(), gp.tileSize / 2);
+        Rectangle2D powerUpRect = new Rectangle2D(powerUp.getPositionX(), powerUp.getPositionY(), tileSize / 2, tileSize / 2);
+        Rectangle2D spielerRect = new Rectangle2D(spieler.getPositionX(), spieler.getPositionY(), spieler.getWidth(), tileSize / 2);
         return spielerRect.intersects(powerUpRect);
 
     }
@@ -116,8 +119,8 @@ public class KollisionsChecker {
     public int powerUpKollidiertMitStein(Projectile projectile) {
         int i = 0;
         for (Stein stein : steine) {
-            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), gp.tileSize, gp.tileSize / 2);
-            Rectangle2D projectileRect = new Rectangle2D(projectile.getPositionX(), projectile.getPositionY(), gp.tileSize / 2, gp.tileSize / 2);
+            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), tileSize, tileSize / 2);
+            Rectangle2D projectileRect = new Rectangle2D(projectile.getPositionX(), projectile.getPositionY(), tileSize / 2, tileSize / 2);
             if (projectileRect.intersects(steinRect)) {
                 return i;
             }
@@ -129,8 +132,8 @@ public class KollisionsChecker {
     public int pruefeKollisionProjectileSteine(Projectile projectile) {
         int i = 0;
         for (Stein stein : steine) {
-            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), gp.tileSize, gp.tileSize / 2);
-            Rectangle2D projectileRect = new Rectangle2D(projectile.getPositionX(), projectile.getPositionY(), gp.tileSize / 4, gp.tileSize);
+            Rectangle2D steinRect = new Rectangle2D(stein.getPositionX(), stein.getPositionY(), tileSize, tileSize / 2);
+            Rectangle2D projectileRect = new Rectangle2D(projectile.getPositionX(), projectile.getPositionY(), tileSize / 4, tileSize);
             if (projectileRect.intersects(steinRect)) {
                 return i;
             }

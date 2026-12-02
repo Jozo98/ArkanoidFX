@@ -1,5 +1,6 @@
 package main;
 
+import audio.AudioManager;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -11,7 +12,8 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        GamePanel gamePanel = new GamePanel();
+        AudioManager audio = new AudioManager();
+        GamePanel gamePanel = new GamePanel(audio);
 
         Pane root = new Pane(gamePanel);
         Scene scene = new Scene(root, gamePanel.getWidth(), gamePanel.getHeight());

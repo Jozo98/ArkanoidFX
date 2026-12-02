@@ -4,6 +4,8 @@ import main.GamePanel;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+import static main.Config.tileSize;
+
 public class Stein extends Entitaet {
 
     int type;
@@ -23,7 +25,7 @@ public class Stein extends Entitaet {
         else if (type == 2) {gc.setFill(Color.GREEN);}
         else if (type == 3) {gc.setFill(Color.RED);}
         else if (type == 4) {gc.setFill(Color.GREY);}
-        gc.fillRect(x, y, gp.tileSize, gp.tileSize / 2.0);
+        gc.fillRect(x, y, tileSize, tileSize / 2.0);
 
     }
 

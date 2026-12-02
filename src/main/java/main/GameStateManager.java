@@ -1,5 +1,6 @@
 package main;
 
+import audio.AudioManager;
 
 import java.io.IOException;
 
@@ -7,13 +8,15 @@ public class GameStateManager {
 
     private GamePanel gp;
     private KeyHandler keyH;
+    private final AudioManager audio;
     private GameState gameState;
 
-    public GameStateManager(GamePanel gp, KeyHandler keyH) {
+    public GameStateManager(GamePanel gp, KeyHandler keyH, AudioManager audio) {
         this.gp = gp;
         this.keyH = keyH;
+        this.audio = audio;
         this.gameState = GameState.TITLE;
-        gp.playMusic(2);
+        audio.playMenuMusic();
     }
 
     public void updateGameState() throws IOException {
@@ -28,11 +31,11 @@ public class GameStateManager {
                 if (menuNum == 0) {
                     gp.game.startNewGame();
                     gameState = GameState.PLAY;
-                    gp.stopMusic();
+                    audio.stopMusic();
                 } else if (menuNum == 1) {
                     gameState = GameState.PLAY;
                     gp.game.reset();
-                    gp.stopMusic();
+                    audio.stopMusic();
                 } else if (menuNum == 2) {
                     gameState = GameState.EXIT;
                 }
@@ -42,7 +45,7 @@ public class GameStateManager {
                     gameState = GameState.GAME_OVER;
                 } else if (keyH.escapePressed) {
                     gameState = GameState.TITLE;
-                    gp.playMusic(2);
+                    audio.playMenuMusic();
                 }
                 break;
             case GAME_OVER:
@@ -54,7 +57,7 @@ public class GameStateManager {
                     gameState = GameState.PLAY;
                 } else if (menuNum == 1) {
                     gameState = GameState.TITLE;
-                    gp.playMusic(2);
+                    audio.playMenuMusic();
                 }
                 break;
 //            case LOAD:

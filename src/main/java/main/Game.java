@@ -1,23 +1,27 @@
 package main;
 
-
+import audio.AudioManager;
 import entity.*;
 import utility.KollisionsChecker;
 import utility.SaveManager;
-
 import java.io.IOException;
 import java.util.ArrayList;
+
+import static main.Config.screenHeight;
+import static main.Config.tileSize;
 
 public class Game {
 
     private Spieler spieler;
     private KollisionsChecker kollisionsChecker;
     private GamePanel gp;
+    private final AudioManager audio;
     private ArrayList<Stein> steine;
     private ArrayList<Ball> balls;
     private ArrayList<Projectile> projectiles;
     private ArrayList<PowerUp> powerUps;
     private int aktuellesLevel;
+    private int highscore;
     private int leben;
     private int projectileActive = 300;
     int projectileCooldown = 0;
@@ -25,16 +29,18 @@ public class Game {
     boolean projectileLeft = true;
     public int score = 0;
 
-    public Game(GamePanel gp, KeyHandler keyH) throws IOException {
+    public Game(GamePanel gp, KeyHandler keyH, AudioManager audio) throws IOException {
+        this.audio = audio;
         spieler = new Spieler(gp, keyH);
         steine = new ArrayList<>();
         balls = new ArrayList<>();
         powerUps = new ArrayList<>();
         projectiles = new ArrayList<>();
-        aktuellesLevel = SaveManager.loadGame();
+        aktuellesLevel = SaveManager.loadLevel();
+        highscore = SaveManager.loadHighscore();
         addSteine(gp);
         kollisionsChecker = new KollisionsChecker(gp, keyH, spieler, steine);
-        balls.add(new Ball(gp, keyH, spieler, kollisionsChecker));
+        balls.add(new Ball(gp, keyH, spieler, kollisionsChecker, audio));
         leben = 3;
         this.gp = gp;
     }
@@ -60,14 +66,14 @@ public class Game {
                 increaseScore();
             }
 
-            if (ball.getPositionY() > gp.screenHeight) {
+            if (ball.getPositionY() > screenHeight) {
                 if (balls.size() == 1) {
                     leben--;
                     if (leben > 0) {
                         ball.reset();
-                        gp.playSE(10);
+                        audio.playLifeLost();
                     } else {
-                        gp.playSE(11);
+                        audio.playGameOver();
                     }
                 } else {
                     toRemove.add(ball);
@@ -97,7 +103,7 @@ public class Game {
         if (gp.keyH.qPressed && projectileActive > 0 && projectileCooldown == 0) {
             addProjectile(spieler.getPositionX(), spieler.getPositionY());
             addProjectile(spieler.getPositionX(), spieler.getPositionY());
-            gp.playSE(3);
+            audio.playProjectile();
             projectileCooldown = PROJECTILE_COOLDOWN_MAX;
         }
         if (projectileCooldown > 0) {
@@ -125,10 +131,10 @@ public class Game {
     public void updateLevels() throws IOException {
         if (steine.isEmpty()) {
             aktuellesLevel++;
-            SaveManager.saveGame(aktuellesLevel);
+            SaveManager.saveLevel(aktuellesLevel);
             reset();
-            gp.stopMusic();
-            gp.playSE(9);
+            audio.stopMusic();
+            audio.playLevelClear();
         }
     }
 
@@ -137,9 +143,8 @@ public class Game {
         steine.clear();
         leben = 3;
         addSteine(gp);
-        gp.resetSteineImage();
         balls.clear();
-        balls.add(new Ball(gp, gp.keyH, spieler, kollisionsChecker));
+        balls.add(new Ball(gp, gp.keyH, spieler, kollisionsChecker, audio));
     }
 
     public void addSteine(GamePanel gp) {
@@ -160,7 +165,7 @@ public class Game {
                 } else if (Levels.levels[aktuellesLevel][j + i * 11] == 5) {
                     steine.add(new Stein(gp, x, y, 4));
                 }
-                x += gp.tileSize + abstand;
+                x += tileSize + abstand;
             }
         }
     }
@@ -168,12 +173,11 @@ public class Game {
     public void entferneStein(int steinIndex) {
         Stein stein = steine.get(steinIndex);
         steine.remove(stein);
-        gp.removeSteinFromImage(stein);
     }
 
     public void addBall(int x, int y) {
         for (int i = 0; i < 2; i++) {
-            Ball newBall = new Ball(gp, gp.keyH, spieler, kollisionsChecker);
+            Ball newBall = new Ball(gp, gp.keyH, spieler, kollisionsChecker, audio);
             newBall.setPositionX(x);
             newBall.setPositionY(y);
             newBall.setStartBall(true);
@@ -190,7 +194,7 @@ public class Game {
             newProjectile.setPositionY(y);
             projectileLeft = false;
         } else {
-            newProjectile.setPositionX(x + gp.tileSize * 2 - gp.tileSize / 8);
+            newProjectile.setPositionX(x + tileSize * 2 - tileSize / 8);
             newProjectile.setPositionY(y);
             projectileLeft = true;
         }
@@ -199,13 +203,14 @@ public class Game {
     }
 
     public void addPowerUp(Stein stein) {
-        powerUps.add(new PowerUp(gp, spieler, stein, kollisionsChecker, stein.getType()));
+        powerUps.add(new PowerUp(gp, spieler, stein, kollisionsChecker, stein.getType(), audio));
     }
 
     public void startNewGame() throws IOException {
         SaveManager.resetGame();
-        aktuellesLevel = SaveManager.loadGame();
+        aktuellesLevel = SaveManager.loadLevel();
         reset();
+        resetScore();
     }
 
     public Spieler getSpieler() {
@@ -236,6 +241,8 @@ public class Game {
         return leben;
     }
 
+    public int getHighscore() { return highscore;}
+
     public void addLeben() {
         leben++;
     }
@@ -251,5 +258,8 @@ public class Game {
     public void increaseScore() {
         score += 40;
     }
-}
 
+    public void resetScore() {
+        score = 0;
+    }
+}

@@ -5,12 +5,7 @@ import javafx.scene.input.KeyEvent;
 
 public class KeyHandler {
 
-    GamePanel gp;
     public boolean upPressed, downPressed, leftPressed, rightPressed, escapePressed, enterPressed, spacePressed, qPressed;
-
-    public KeyHandler(GamePanel gp) {
-        this.gp = gp;
-    }
 
     public void keyPressed(KeyEvent e) {
         KeyCode code = e.getCode();

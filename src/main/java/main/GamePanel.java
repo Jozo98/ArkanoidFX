@@ -1,5 +1,6 @@
 package main;
 
+import audio.AudioManager;
 import entity.Ball;
 import entity.PowerUp;
 import entity.Projectile;
@@ -11,6 +12,9 @@ import javafx.scene.paint.Color;
 
 import java.io.IOException;
 
+import static main.Config.screenHeight;
+import static main.Config.screenWidth;
+
 public class GamePanel extends Canvas implements Runnable {
 
     private static final int originalTitleSize = 16;
@@ -18,27 +22,22 @@ public class GamePanel extends Canvas implements Runnable {
     private static final int maxScreenCol = 16;
     private static final int maxScreenRow = 16;
 
-    public static final int tileSize = originalTitleSize * scale;
-    public static final int screenWidth = tileSize * maxScreenCol;
-    public static final int screenHeight = tileSize * maxScreenRow;
-
     Game game;
     UI ui;
-    KeyHandler keyH = new KeyHandler(this);
-    Sound sound = new Sound();
+    KeyHandler keyH = new KeyHandler();
     GameStateManager gsm;
     Thread gameThread;
     GraphicsContext gc;
 
-    public GamePanel() throws IOException {
+    public GamePanel(AudioManager audio) throws IOException {
         super(screenWidth, screenHeight);
         gc = getGraphicsContext2D();
         this.setFocusTraversable(true);
         this.setOnKeyPressed(keyH::keyPressed);
         this.setOnKeyReleased(keyH::keyReleased);
-        game = new Game(this, keyH);
+        game = new Game(this, keyH, audio);
         ui = new UI(this);
-        gsm = new GameStateManager(this, keyH);
+        gsm = new GameStateManager(this, keyH, audio);
     }
 
     public void startGameThread() {
@@ -53,6 +52,7 @@ public class GamePanel extends Canvas implements Runnable {
         double FPS = 60;
         double drawInterval = 1000000000 / FPS;
         double nextDrawTime = System.nanoTime() + drawInterval;
+
 
         while (gameThread != null) {
 
@@ -115,24 +115,4 @@ public class GamePanel extends Canvas implements Runnable {
         ui.draw(gc);
     }
 
-    public void playMusic(int i) {
-        sound.setFile(i);
-        sound.play();
-        sound.loop();
-    }
-
-    public void stopMusic() {
-        sound.stop();
-    }
-
-    public void playSE(int i) {
-        sound.setFile(i);
-        sound.play();
-    }
-
-    public void removeSteinFromImage(Stein stein) {
-    }
-
-    public void resetSteineImage() {
-    }
 }

@@ -6,12 +6,14 @@ import main.GamePanel;
 import main.KeyHandler;
 import utility.KollisionsChecker;
 
+import static main.Config.tileSize;
+
 public class Projectile extends Entitaet {
 
     private Spieler spieler;
     private KollisionsChecker kollisionsChecker;
-    int projectileWidth = gp.tileSize / 8;
-    int projectileHeight = gp.tileSize /4;
+    int projectileWidth = tileSize / 8;
+    int projectileHeight = tileSize /4;
 
     public Projectile (GamePanel gp, KeyHandler keyH, Spieler spieler , KollisionsChecker kollisionsChecker) {
         this.gp = gp;
