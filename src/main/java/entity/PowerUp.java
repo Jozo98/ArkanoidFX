@@ -1,7 +1,6 @@
 package entity;
 
 import audio.AudioManager;
-import main.KollisionsChecker;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 

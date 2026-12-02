@@ -3,7 +3,6 @@ package entity;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import main.KeyHandler;
-import main.KollisionsChecker;
 
 import static utility.Config.tileSize;
 

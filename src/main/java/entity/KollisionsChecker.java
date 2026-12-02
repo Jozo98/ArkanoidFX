@@ -1,7 +1,7 @@
-package main;
+package entity;
 
-import entity.*;
 import javafx.geometry.Rectangle2D;
+import main.KeyHandler;
 
 import java.util.ArrayList;
 
@@ -10,7 +10,6 @@ import static utility.Config.tileSize;
 
 public class KollisionsChecker {
 
-    GamePanel gp;
     KeyHandler keyH;
     Spieler spieler;
     ArrayList<Stein> steine;
