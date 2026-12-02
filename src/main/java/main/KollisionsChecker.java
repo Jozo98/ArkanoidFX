@@ -1,14 +1,12 @@
-package utility;
+package main;
 
 import entity.*;
-import main.GamePanel;
-import main.KeyHandler;
 import javafx.geometry.Rectangle2D;
 
 import java.util.ArrayList;
 
-import static main.Config.screenWidth;
-import static main.Config.tileSize;
+import static utility.Config.screenWidth;
+import static utility.Config.tileSize;
 
 public class KollisionsChecker {
 
@@ -17,8 +15,7 @@ public class KollisionsChecker {
     Spieler spieler;
     ArrayList<Stein> steine;
 
-    public KollisionsChecker(GamePanel gp, KeyHandler keyH,  Spieler spieler, ArrayList<Stein> steine) {
-        this.gp = gp;
+    public KollisionsChecker(KeyHandler keyH, Spieler spieler, ArrayList<Stein> steine) {
         this.keyH = keyH;
         this.spieler = spieler;
         this.steine = steine;

@@ -1,12 +1,11 @@
 package entity;
 
 import audio.AudioManager;
-import main.GamePanel;
-import utility.KollisionsChecker;
+import main.KollisionsChecker;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import static main.Config.tileSize;
+import static utility.Config.tileSize;
 
 public class PowerUp extends Entitaet {
 
@@ -15,10 +14,9 @@ public class PowerUp extends Entitaet {
     private int type;
     private final AudioManager audio;
 
-    public PowerUp(GamePanel gp, Spieler spieler, Stein stein, KollisionsChecker kollisionsChecker, int type,
+    public PowerUp(Stein stein, KollisionsChecker kollisionsChecker, int type,
                    AudioManager audio) {
 
-        this.gp = gp;
         this.kollisionsChecker = kollisionsChecker;
         this.stein = stein;
         this.type = type;

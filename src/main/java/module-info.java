@@ -9,4 +9,6 @@ module ArkanoidFX {
     exports main;
     exports audio;
     opens audio to javafx.fxml;
+    exports utility;
+    opens utility to javafx.fxml;
 }

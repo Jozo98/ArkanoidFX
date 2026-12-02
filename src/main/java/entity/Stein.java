@@ -1,19 +1,17 @@
 package entity;
 
-import main.GamePanel;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import static main.Config.tileSize;
+import static utility.Config.tileSize;
 
 public class Stein extends Entitaet {
 
     int type;
 
 
-    public Stein(GamePanel gp, int x, int y, int type) {
+    public Stein(int x, int y, int type) {
 
-        this.gp = gp;
         this.x = x;
         this.y = y;
         this.type = type;

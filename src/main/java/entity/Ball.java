@@ -1,14 +1,13 @@
 package entity;
 
 import audio.AudioManager;
-import main.GamePanel;
 import main.KeyHandler;
-import utility.KollisionsChecker;
+import main.KollisionsChecker;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import static main.Config.screenWidth;
-import static main.Config.tileSize;
+import static utility.Config.screenWidth;
+import static utility.Config.tileSize;
 
 public class Ball extends Entitaet {
 
@@ -21,10 +20,8 @@ public class Ball extends Entitaet {
     private final AudioManager audio;
     private boolean startBall;
 
-    public Ball(GamePanel gp, KeyHandler keyH, Spieler spieler, KollisionsChecker kollisionsChecker,
+    public Ball(KeyHandler keyH, Spieler spieler, KollisionsChecker kollisionsChecker,
                 AudioManager audio) {
-
-        this.gp = gp;
         this.keyH = keyH;
         this.spieler = spieler;
         this.kollisionsChecker = kollisionsChecker;

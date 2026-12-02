@@ -1,12 +1,11 @@
 package entity;
 
-import main.GamePanel;
 import main.KeyHandler;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-import static main.Config.screenWidth;
-import static main.Config.tileSize;
+import static utility.Config.screenWidth;
+import static utility.Config.tileSize;
 
 public class Spieler extends Entitaet {
 
@@ -17,8 +16,7 @@ public class Spieler extends Entitaet {
     int startGeschwindigkeit = 10;
     private long increaseEndTime = 0;
 
-    public Spieler(GamePanel gp, KeyHandler keyH) {
-        this.gp = gp;
+    public Spieler(KeyHandler keyH) {
         this.keyH = keyH;
 
         setDefaultValues();

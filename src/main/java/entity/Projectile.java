@@ -2,11 +2,10 @@ package entity;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import main.GamePanel;
 import main.KeyHandler;
-import utility.KollisionsChecker;
+import main.KollisionsChecker;
 
-import static main.Config.tileSize;
+import static utility.Config.tileSize;
 
 public class Projectile extends Entitaet {
 
@@ -15,8 +14,7 @@ public class Projectile extends Entitaet {
     int projectileWidth = tileSize / 8;
     int projectileHeight = tileSize /4;
 
-    public Projectile (GamePanel gp, KeyHandler keyH, Spieler spieler , KollisionsChecker kollisionsChecker) {
-        this.gp = gp;
+    public Projectile (KeyHandler keyH, Spieler spieler , KollisionsChecker kollisionsChecker) {
         this.keyH = keyH;
         this.spieler = spieler;
         this.kollisionsChecker = kollisionsChecker;

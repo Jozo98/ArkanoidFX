@@ -12,15 +12,10 @@ import javafx.scene.paint.Color;
 
 import java.io.IOException;
 
-import static main.Config.screenHeight;
-import static main.Config.screenWidth;
+import static utility.Config.screenHeight;
+import static utility.Config.screenWidth;
 
 public class GamePanel extends Canvas implements Runnable {
-
-    private static final int originalTitleSize = 16;
-    private static final int scale = 3;
-    private static final int maxScreenCol = 16;
-    private static final int maxScreenRow = 16;
 
     Game game;
     UI ui;
@@ -35,7 +30,7 @@ public class GamePanel extends Canvas implements Runnable {
         this.setFocusTraversable(true);
         this.setOnKeyPressed(keyH::keyPressed);
         this.setOnKeyReleased(keyH::keyReleased);
-        game = new Game(this, keyH, audio);
+        game = new Game(keyH, audio);
         ui = new UI(this);
         gsm = new GameStateManager(this, keyH, audio);
     }

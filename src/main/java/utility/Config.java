@@ -1,4 +1,4 @@
-package main;
+package utility;
 
 public final class Config {
     public static final int tileSize = 16 * 3;
