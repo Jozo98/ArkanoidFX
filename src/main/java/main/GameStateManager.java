@@ -21,7 +21,12 @@ public class GameStateManager {
         audio.playMenuMusic();
     }
 
-    public void updateGameState() throws IOException {
+    public void update() throws IOException {
+        updateGameState();
+        updateMenuNum();
+    }
+
+    private void updateGameState() throws IOException {
 
         switch (gameState) {
             case TITLE:
@@ -60,15 +65,10 @@ public class GameStateManager {
                     audio.playMenuMusic();
                 }
                 break;
-//            case LOAD:
-//                if (keyH.escapePressed) {
-//                    gameState = GameState.TITLE;
-//                }
-//                break;
         }
     }
 
-    public void updateMenuNum() {
+    private void updateMenuNum() {
 
         switch (gameState) {
 
@@ -103,11 +103,11 @@ public class GameStateManager {
     }
 
 
-        public GameState getGameState () {
+        public GameState getGameState() {
             return gameState;
         }
 
-        public int getMenuNum () {
+        public int getMenuNum() {
             return menuNum;
         }
     }

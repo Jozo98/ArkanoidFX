@@ -54,7 +54,7 @@ public class GamePanel extends Canvas implements Runnable {
         while (gameThread != null) {
 
             try {
-                gsm.updateGameState();
+                gsm.update();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -70,8 +70,6 @@ public class GamePanel extends Canvas implements Runnable {
                     throw new RuntimeException(e);
                 }
             }
-
-            gsm.updateMenuNum();
 
             Platform.runLater(this::draw);
 
