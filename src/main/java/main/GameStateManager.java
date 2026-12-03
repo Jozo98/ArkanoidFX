@@ -90,6 +90,7 @@ public class GameStateManager {
                 break;
 
             case PLAY:
+                menuNum = 0;
                 break;
 
             case GAME_OVER:
@@ -103,11 +104,11 @@ public class GameStateManager {
     }
 
 
-        public GameState getGameState() {
-            return gameState;
-        }
-
-        public int getMenuNum() {
-            return menuNum;
-        }
+    public GameState getGameState() {
+        return gameState;
     }
+
+    public int getMenuNum() {
+        return menuNum;
+    }
+}
