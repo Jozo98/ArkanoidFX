@@ -68,16 +68,46 @@ public class GameStateManager {
         }
     }
 
-    public GameState getGameState() {
-        return gameState;
+    public void updateMenuNum() {
+
+        switch (gameState) {
+
+            case TITLE:
+                if (keyH.upPressed && menuNum > 0) {
+                    menuNum--;
+                } else if (keyH.downPressed && menuNum < 2) {
+                    menuNum++;
+                }
+                if (keyH.escapePressed || keyH.enterPressed) {
+                    menuNum = 0;
+                    keyH.escapePressed = false;
+                    keyH.enterPressed = false;
+                }
+                if (keyH.downPressed || keyH.upPressed) {
+                    keyH.downPressed = false;
+                    keyH.upPressed = false;
+                }
+                break;
+
+            case PLAY:
+                break;
+
+            case GAME_OVER:
+                if (keyH.upPressed && menuNum > 0) {
+                    menuNum--;
+                } else if (keyH.downPressed && menuNum < 1) {
+                    menuNum++;
+                }
+                break;
+        }
     }
 
-    public int getMenuNum() {
-        return menuNum;
-    }
 
-    public int setMenuNum(int menuNum) {
-        this.menuNum = menuNum;
-        return menuNum;
+        public GameState getGameState () {
+            return gameState;
+        }
+
+        public int getMenuNum () {
+            return menuNum;
+        }
     }
-}

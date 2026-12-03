@@ -34,7 +34,7 @@ public class GamePanel extends Canvas implements Runnable {
         this.setOnKeyReleased(keyH::keyReleased);
         game = new Game(keyH, audio);
         gsm = new GameStateManager(keyH, audio, game);
-        ui = new UI(gsm, keyH, game);
+        ui = new UI(gsm, game);
     }
 
     public void startGameThread() {
@@ -70,6 +70,8 @@ public class GamePanel extends Canvas implements Runnable {
                     throw new RuntimeException(e);
                 }
             }
+
+            gsm.updateMenuNum();
 
             Platform.runLater(this::draw);
 

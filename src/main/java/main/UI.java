@@ -1,6 +1,5 @@
 package main;
 
-import input.KeyHandler;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -12,15 +11,13 @@ import static utility.Config.*;
 
 public class UI {
 
-    private final KeyHandler keyH;
     private final Game game;
     private GameStateManager gsm;
     private GraphicsContext gc;
     private Image ball1;
 
-    public UI(GameStateManager gsm, KeyHandler keyH, Game game) {
+    public UI(GameStateManager gsm, Game game) {
         this.gsm = gsm;
-        this.keyH = keyH;
         this.game = game;
     }
 
@@ -33,20 +30,6 @@ public class UI {
 
             case TITLE:
                 drawMenu();
-                if (keyH.upPressed && gsm.getMenuNum() > 0) {
-                    gsm.setMenuNum(gsm.getMenuNum() - 1);
-                } else if (keyH.downPressed && gsm.getMenuNum() < 2) {
-                    gsm.setMenuNum(gsm.getMenuNum() + 1);
-                }
-                if (keyH.escapePressed || keyH.enterPressed) {
-                    gsm.setMenuNum(0);
-                    keyH.escapePressed = false;
-                    keyH.enterPressed = false;
-                }
-                if (keyH.downPressed || keyH.upPressed) {
-                    keyH.downPressed = false;
-                    keyH.upPressed = false;
-                }
                 break;
 
             case PLAY:
@@ -56,11 +39,6 @@ public class UI {
 
             case GAME_OVER:
                 drawGameOver();
-                if (keyH.upPressed && gsm.getMenuNum() > 0) {
-                    gsm.setMenuNum(gsm.getMenuNum() - 1);
-                } else if (keyH.downPressed && gsm.getMenuNum() < 1) {
-                    gsm.setMenuNum(gsm.getMenuNum() + 1);
-                }
                 break;
         }
     }
