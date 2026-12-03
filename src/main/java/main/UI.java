@@ -11,37 +11,40 @@ import static utility.Config.*;
 
 public class UI {
 
-    private GamePanel gp;
+    private final KeyHandler keyH;
+    private final Game game;
+    private GameStateManager gsm;
     private GraphicsContext gc;
-    private int menuNum = 0;
     private Image ball1;
 
-    public UI(GamePanel gp) {
-        this.gp = gp;
+    public UI(GameStateManager gsm, KeyHandler keyH, Game game) {
+        this.gsm = gsm;
+        this.keyH = keyH;
+        this.game = game;
     }
 
     public void draw(GraphicsContext gc) {
 
         this.gc = gc;
-        GameState gameState = gp.gsm.getGameState();
+        GameState gameState = gsm.getGameState();
 
         switch (gameState) {
 
             case TITLE:
                 drawMenu();
-                if (gp.keyH.upPressed && menuNum > 0) {
-                    menuNum--;
-                } else if (gp.keyH.downPressed && menuNum < 2) {
-                    menuNum++;
+                if (keyH.upPressed && gsm.getMenuNum() > 0) {
+                    gsm.setMenuNum(gsm.getMenuNum() - 1);
+                } else if (keyH.downPressed && gsm.getMenuNum() < 2) {
+                    gsm.setMenuNum(gsm.getMenuNum() + 1);
                 }
-                if (gp.keyH.escapePressed || gp.keyH.enterPressed) {
-                    menuNum = 0;
-                    gp.keyH.escapePressed = false;
-                    gp.keyH.enterPressed = false;
+                if (keyH.escapePressed || keyH.enterPressed) {
+                    gsm.setMenuNum(0);
+                    keyH.escapePressed = false;
+                    keyH.enterPressed = false;
                 }
-                if (gp.keyH.downPressed || gp.keyH.upPressed) {
-                    gp.keyH.downPressed = false;
-                    gp.keyH.upPressed = false;
+                if (keyH.downPressed || keyH.upPressed) {
+                    keyH.downPressed = false;
+                    keyH.upPressed = false;
                 }
                 break;
 
@@ -52,10 +55,10 @@ public class UI {
 
             case GAME_OVER:
                 drawGameOver();
-                if (gp.keyH.upPressed && menuNum > 0) {
-                    menuNum--;
-                } else if (gp.keyH.downPressed && menuNum < 1) {
-                    menuNum++;
+                if (keyH.upPressed && gsm.getMenuNum() > 0) {
+                    gsm.setMenuNum(gsm.getMenuNum() - 1);
+                } else if (keyH.downPressed && gsm.getMenuNum() < 1) {
+                    gsm.setMenuNum(gsm.getMenuNum() + 1);
                 }
                 break;
         }
@@ -82,7 +85,7 @@ public class UI {
         x = getCenterX(text);
         y += tileSize * 2;
         gc.fillText(text, x, y);
-        if (menuNum == 0) {
+        if (gsm.getMenuNum() == 0) {
             gc.fillText(">", x - tileSize, y);
         }
 
@@ -90,7 +93,7 @@ public class UI {
         x = getCenterX(text);
         y += tileSize + tileSize / 2.0;
         gc.fillText(text, x, y);
-        if (menuNum == 1) {
+        if (gsm.getMenuNum() == 1) {
             gc.fillText(">", x - tileSize, y);
 
         }
@@ -99,7 +102,7 @@ public class UI {
         x = getCenterX(text);
         y += tileSize + tileSize / 2.0;
         gc.fillText(text, x, y);
-        if (menuNum == 2) {
+        if (gsm.getMenuNum() == 2) {
             gc.fillText(">", x - tileSize, y);
         }
     }
@@ -120,7 +123,7 @@ public class UI {
         int startX = 0;
         int y = tileSize * 15 + tileSize / 2;
 
-        for (int i = 0; i < gp.game.getLeben(); i++) {
+        for (int i = 0; i < game.getLeben(); i++) {
             gc.drawImage(ball1, startX + i * ballSize, y, ballSize, ballSize);
         }
         gc.setFill(Color.SILVER);
@@ -137,7 +140,7 @@ public class UI {
 
         x += tileSize / 2;
         y += tileSize / 2;
-        text = String.valueOf(gp.game.getHighscore());
+        text = String.valueOf(game.getHighscore());
         gc.fillText(text, x, y);
 
         text = "Score";
@@ -145,7 +148,7 @@ public class UI {
         y += tileSize * 2;
         gc.fillText(text, x, y);
 
-        text = String.valueOf(gp.game.score);
+        text = String.valueOf(game.score);
         x += tileSize / 2;
         y += tileSize / 2;
         gc.fillText(text, x, y);
@@ -168,7 +171,7 @@ public class UI {
         x = getCenterX(text);
         y += tileSize * 2;
         gc.fillText(text, x, y);
-        if (menuNum == 0) {
+        if (gsm.getMenuNum() == 0) {
             gc.fillText(">", x - tileSize, y);
         }
 
@@ -177,12 +180,8 @@ public class UI {
         x = getCenterX(text);
         y += tileSize * 2;
         gc.fillText(text, x, y);
-        if (menuNum == 1) {
+        if (gsm.getMenuNum() == 1) {
             gc.fillText(">", x - tileSize, y);
         }
-    }
-
-    public int getMenuNum() {
-        return menuNum;
     }
 }

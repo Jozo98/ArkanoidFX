@@ -12,8 +12,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        AudioManager audio = new AudioManager();
-        GamePanel gamePanel = new GamePanel(audio);
+        GamePanel gamePanel = new GamePanel();
 
         Pane root = new Pane(gamePanel);
         Scene scene = new Scene(root, gamePanel.getWidth(), gamePanel.getHeight());

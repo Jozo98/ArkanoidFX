@@ -6,22 +6,21 @@ import java.io.IOException;
 
 public class GameStateManager {
 
-    private GamePanel gp;
     private KeyHandler keyH;
     private final AudioManager audio;
     private GameState gameState;
+    private Game game;
+    private int menuNum = 0;
 
-    public GameStateManager(GamePanel gp, KeyHandler keyH, AudioManager audio) {
-        this.gp = gp;
+    public GameStateManager(KeyHandler keyH, AudioManager audio, Game game) {
         this.keyH = keyH;
         this.audio = audio;
         this.gameState = GameState.TITLE;
+        this.game = game;
         audio.playMenuMusic();
     }
 
     public void updateGameState() throws IOException {
-
-        int menuNum = gp.ui.getMenuNum();
 
         switch (gameState) {
             case TITLE:
@@ -29,19 +28,19 @@ public class GameStateManager {
                     return;
                 }
                 if (menuNum == 0) {
-                    gp.game.startNewGame();
+                    game.startNewGame();
                     gameState = GameState.PLAY;
                     audio.stopMusic();
                 } else if (menuNum == 1) {
                     gameState = GameState.PLAY;
-                    gp.game.reset();
+                    game.reset();
                     audio.stopMusic();
                 } else if (menuNum == 2) {
                     gameState = GameState.EXIT;
                 }
                 break;
             case PLAY:
-                if (gp.game.isGameOver()) {
+                if (game.isGameOver()) {
                     gameState = GameState.GAME_OVER;
                 } else if (keyH.escapePressed) {
                     gameState = GameState.TITLE;
@@ -53,7 +52,7 @@ public class GameStateManager {
                     return;
                 }
                 if (menuNum == 0) {
-                    gp.game.reset();
+                    game.reset();
                     gameState = GameState.PLAY;
                 } else if (menuNum == 1) {
                     gameState = GameState.TITLE;
@@ -70,5 +69,14 @@ public class GameStateManager {
 
     public GameState getGameState() {
         return gameState;
+    }
+
+    public int getMenuNum() {
+        return menuNum;
+    }
+
+    public int setMenuNum(int menuNum) {
+        this.menuNum = menuNum;
+        return menuNum;
     }
 }

@@ -19,20 +19,21 @@ public class GamePanel extends Canvas implements Runnable {
 
     Game game;
     UI ui;
+    AudioManager audio = new AudioManager();
     KeyHandler keyH = new KeyHandler();
     GameStateManager gsm;
     Thread gameThread;
     GraphicsContext gc;
 
-    public GamePanel(AudioManager audio) throws IOException {
+    public GamePanel() throws IOException {
         super(screenWidth, screenHeight);
         gc = getGraphicsContext2D();
         this.setFocusTraversable(true);
         this.setOnKeyPressed(keyH::keyPressed);
         this.setOnKeyReleased(keyH::keyReleased);
         game = new Game(keyH, audio);
-        ui = new UI(this);
-        gsm = new GameStateManager(this, keyH, audio);
+        gsm = new GameStateManager(keyH, audio, game);
+        ui = new UI(gsm, keyH, game);
     }
 
     public void startGameThread() {
