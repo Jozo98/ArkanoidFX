@@ -103,7 +103,6 @@ public class GameStateManager {
         }
     }
 
-
     public GameState getGameState() {
         return gameState;
     }
