@@ -2,7 +2,7 @@ package entity;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import main.KeyHandler;
+import input.KeyHandler;
 
 import static utility.Config.tileSize;
 

@@ -35,6 +35,8 @@ public class SaveManager {
     }
 
     public static void resetGame() throws IOException {
-        objectMapper.writeValue(new File("src/main/resources/aktuellesLevel.json"), 0);
+        ObjectNode node = (ObjectNode) objectMapper.readTree(JSON);
+        node.put("aktuellesLevel", 0);
+        objectMapper.writeValue(JSON, node);
     }
 }

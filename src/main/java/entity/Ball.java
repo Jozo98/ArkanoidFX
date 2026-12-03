@@ -1,7 +1,7 @@
 package entity;
 
 import audio.AudioManager;
-import main.KeyHandler;
+import input.KeyHandler;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 

@@ -1,6 +1,6 @@
 package entity;
 
-import main.KeyHandler;
+import input.KeyHandler;
 import javafx.scene.canvas.GraphicsContext;
 
 abstract class Entitaet {

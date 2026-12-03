@@ -1,6 +1,7 @@
 package main;
 
 import audio.AudioManager;
+import input.KeyHandler;
 
 import java.io.IOException;
 

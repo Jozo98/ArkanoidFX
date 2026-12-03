@@ -13,4 +13,6 @@ module ArkanoidFX {
     opens utility to javafx.fxml;
     exports entity;
     opens entity to javafx.fxml;
+    exports input;
+    opens input to javafx.fxml;
 }

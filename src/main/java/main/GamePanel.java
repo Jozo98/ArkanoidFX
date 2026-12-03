@@ -5,6 +5,7 @@ import entity.Ball;
 import entity.PowerUp;
 import entity.Projectile;
 import entity.Stein;
+import input.KeyHandler;
 import javafx.application.Platform;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;

@@ -1,4 +1,4 @@
-package main;
+package input;
 
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;

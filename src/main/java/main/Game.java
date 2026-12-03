@@ -2,6 +2,7 @@ package main;
 
 import audio.AudioManager;
 import entity.*;
+import input.KeyHandler;
 import utility.SaveManager;
 import java.io.IOException;
 import java.util.ArrayList;

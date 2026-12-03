@@ -1,7 +1,7 @@
 package entity;
 
 import javafx.geometry.Rectangle2D;
-import main.KeyHandler;
+import input.KeyHandler;
 
 import java.util.ArrayList;
 
