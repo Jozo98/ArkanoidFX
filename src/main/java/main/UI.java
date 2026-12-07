@@ -13,12 +13,14 @@ public class UI {
 
     private final Game game;
     private GameStateManager gsm;
+    private Score score;
     private GraphicsContext gc;
     private Image ball1;
 
-    public UI(GameStateManager gsm, Game game) {
+    public UI(GameStateManager gsm, Game game, Score score) {
         this.gsm = gsm;
         this.game = game;
+        this.score = score;
     }
 
     public void draw(GraphicsContext gc) {
@@ -119,7 +121,7 @@ public class UI {
 
         x += tileSize / 2;
         y += tileSize / 2;
-        text = String.valueOf(game.getHighscore());
+        text = String.valueOf(score.getHighscore());
         gc.fillText(text, x, y);
 
         text = "Score";
@@ -127,7 +129,7 @@ public class UI {
         y += tileSize * 2;
         gc.fillText(text, x, y);
 
-        text = String.valueOf(game.score);
+        text = String.valueOf(score.getScore());
         x += tileSize / 2;
         y += tileSize / 2;
         gc.fillText(text, x, y);

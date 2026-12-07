@@ -22,6 +22,7 @@ public class GamePanel extends Canvas implements Runnable {
     UI ui;
     AudioManager audio = new AudioManager();
     KeyHandler keyH = new KeyHandler();
+    Score score = new Score();
     GameStateManager gsm;
     Thread gameThread;
     GraphicsContext gc;
@@ -32,9 +33,9 @@ public class GamePanel extends Canvas implements Runnable {
         this.setFocusTraversable(true);
         this.setOnKeyPressed(keyH::keyPressed);
         this.setOnKeyReleased(keyH::keyReleased);
-        game = new Game(keyH, audio);
+        game = new Game(keyH, audio, score);
         gsm = new GameStateManager(keyH, audio, game);
-        ui = new UI(gsm, game);
+        ui = new UI(gsm, game, score);
     }
 
     public void startGameThread() {

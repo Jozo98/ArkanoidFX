@@ -4,6 +4,7 @@ import audio.AudioManager;
 import entity.*;
 import input.KeyHandler;
 import utility.SaveManager;
+
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -13,23 +14,23 @@ import static utility.Config.tileSize;
 public class Game {
 
     private final KeyHandler keyH;
-    private Spieler spieler;
-    private KollisionsChecker kollisionsChecker;
+    private final Spieler spieler;
+    private final KollisionsChecker kollisionsChecker;
     private final AudioManager audio;
-    private ArrayList<Stein> steine;
-    private ArrayList<Ball> balls;
-    private ArrayList<Projectile> projectiles;
-    private ArrayList<PowerUp> powerUps;
+    private final ArrayList<Stein> steine;
+    private final ArrayList<Ball> balls;
+    private final ArrayList<Projectile> projectiles;
+    private final ArrayList<PowerUp> powerUps;
     private int aktuellesLevel;
-    private int highscore;
     private int leben;
     private int projectileActive = 300;
     int projectileCooldown = 0;
     int PROJECTILE_COOLDOWN_MAX = 15;
     boolean projectileLeft = true;
-    public int score = 0;
+    Score score;
 
-    public Game(KeyHandler keyH, AudioManager audio) throws IOException {
+    public Game(KeyHandler keyH, AudioManager audio, Score score) throws IOException {
+        this.score = score;
         this.keyH = keyH;
         this.audio = audio;
         spieler = new Spieler(keyH);
@@ -38,7 +39,6 @@ public class Game {
         powerUps = new ArrayList<>();
         projectiles = new ArrayList<>();
         aktuellesLevel = SaveManager.loadLevel();
-        highscore = SaveManager.loadHighscore();
         addSteine();
         kollisionsChecker = new KollisionsChecker(keyH, spieler, steine);
         balls.add(new Ball(keyH, spieler, kollisionsChecker, audio));
@@ -63,7 +63,7 @@ public class Game {
             if (steinIndex != -1) {
                 SteinManager.aktiviereStein(steine.get(steinIndex), ball, this);
                 entferneStein(steinIndex);
-                increaseScore();
+                score.increaseScore();
             }
 
             if (ball.getPositionY() > screenHeight) {
@@ -117,7 +117,7 @@ public class Game {
             if (steinIndex != -1) {
                 SteinManager.aktiviereStein(steine.get(steinIndex), projectile, this);
                 entferneStein(steinIndex);
-                increaseScore();
+                score.increaseScore();
                 toRemove.add(projectile);
             }
             if (projectile.getPositionY() < 0) {
@@ -154,16 +154,9 @@ public class Game {
             int x = 4;
             y += 26;
             for (int j = 0; j < 11; j++) {
-                if (Levels.levels[aktuellesLevel][j + i * 11] == 1) {
-                    steine.add(new Stein(x, y, 0));
-                } else if (Levels.levels[aktuellesLevel][j + i * 11] == 2) {
-                    steine.add(new Stein(x, y, 1));
-                } else if (Levels.levels[aktuellesLevel][j + i * 11] == 3) {
-                    steine.add(new Stein(x, y, 2));
-                } else if (Levels.levels[aktuellesLevel][j + i * 11] == 4) {
-                    steine.add(new Stein(x, y, 3));
-                } else if (Levels.levels[aktuellesLevel][j + i * 11] == 5) {
-                    steine.add(new Stein(x, y, 4));
+                int wert = Levels.levels[aktuellesLevel][j + i * 11];
+                if (wert >= 1 && wert <= 5) {
+                    steine.add(new Stein(x, y, wert - 1));
                 }
                 x += tileSize + abstand;
             }
@@ -210,7 +203,7 @@ public class Game {
         SaveManager.resetGame();
         aktuellesLevel = SaveManager.loadLevel();
         reset();
-        resetScore();
+        score.resetScore();
     }
 
     public Spieler getSpieler() {
@@ -241,8 +234,6 @@ public class Game {
         return leben;
     }
 
-    public int getHighscore() { return highscore;}
-
     public void addLeben() {
         leben++;
     }
@@ -253,13 +244,5 @@ public class Game {
 
     public void activateProjectiles() {
         projectileActive = 300;
-    }
-
-    public void increaseScore() {
-        score += 40;
-    }
-
-    public void resetScore() {
-        score = 0;
     }
 }
