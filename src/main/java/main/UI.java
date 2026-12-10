@@ -6,15 +6,20 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 
 import static utility.Config.*;
 
 public class UI {
 
+    private static final Font TITLE_FONT = Font.font("System", FontWeight.BOLD, 96);
+    private static final Font MENU_FONT = Font.font("System", FontWeight.BOLD, 40);
+    private static final Font HUD_FONT = Font.font("System", FontWeight.BOLD, 20);
+    private final Text textHelper = new Text();
+
     private final Game game;
-    private GameStateManager gsm;
-    private Score score;
-    private GraphicsContext gc;
+    private final GameStateManager gsm;
+    private final Score score;
     private Image ball1;
 
     public UI(GameStateManager gsm, Game game, Score score) {
@@ -24,78 +29,55 @@ public class UI {
     }
 
     public void draw(GraphicsContext gc) {
-
-        this.gc = gc;
         GameState gameState = gsm.getGameState();
 
         switch (gameState) {
 
             case TITLE:
-                drawMenu();
+                drawMenu(gc);
                 break;
 
             case PLAY:
-                drawHUD();
-                drawScore();
+                drawHUD(gc);
+                drawScore(gc);
+                drawScoreText(gc);
                 break;
 
             case GAME_OVER:
-                drawGameOver();
+                drawGameOver(gc);
                 break;
         }
     }
 
-    public void drawMenu() {
+    private void drawMenu(GraphicsContext gc) {
         gc.setFill(Color.BLUE);
         gc.fillRect(0, 0, screenWidth, screenHeight);
 
-        gc.setFont(Font.font("System", FontWeight.BOLD, 96));
-        String text = "Arkanoid";
-
-        double x = getCenterX(text);
         double y = tileSize * 3;
 
-        gc.setFill(Color.BLACK);
-        gc.fillText(text, x, y);
-
-        gc.setFill(Color.WHITE);
-        gc.fillText(text, x + 5, y + 5);
-
-        gc.setFont(Font.font("System", FontWeight.BOLD, 40));
-        text = "NEW GAME";
-        x = getCenterX(text);
+        drawTitle("Arkanoid", y, gc);
         y += tileSize * 2;
-        gc.fillText(text, x, y);
-        if (gsm.getMenuNum() == 0) {
-            gc.fillText(">", x - tileSize, y);
-        }
-
-        text = "LOAD GAME";
-        x = getCenterX(text);
+        drawOption("NEW GAME", y, gsm.getMenuNum() == 0, gc);
         y += tileSize + tileSize / 2.0;
-        gc.fillText(text, x, y);
-        if (gsm.getMenuNum() == 1) {
-            gc.fillText(">", x - tileSize, y);
-
-        }
-
-        text = "QUIT GAME";
-        x = getCenterX(text);
+        drawOption("LOAD GAME", y, gsm.getMenuNum() == 1, gc);
         y += tileSize + tileSize / 2.0;
-        gc.fillText(text, x, y);
-        if (gsm.getMenuNum() == 2) {
-            gc.fillText(">", x - tileSize, y);
-        }
+        drawOption("QUIT GAME", y, gsm.getMenuNum() == 2, gc);
     }
 
-    public double getCenterX(String text) {
-        Text helper = new Text(text);
-        helper.setFont(gc.getFont());
-        double length = helper.getLayoutBounds().getWidth();
-        return (screenWidth - length) / 2;
+    private void drawGameOver(GraphicsContext gc) {
+        gc.setFill(Color.RED);
+        gc.fillRect(0, 0, screenWidth, screenHeight);
+        gc.setFill(Color.BLACK);
+
+        double y = tileSize * 5;
+        drawTitle("GAME OVER", y, gc);
+        y += tileSize * 2;
+        drawOption("TRY AGAIN", y, gsm.getMenuNum() == 0, gc);
+        y += tileSize * 2;
+        drawOption("BACK TO MENU", y, gsm.getMenuNum() == 1, gc);
     }
 
-    public void drawHUD() {
+    private void drawHUD(GraphicsContext gc) {
         if (ball1 == null) {
             ball1 = new Image(getClass().getResourceAsStream("/Ball.png"));
         }
@@ -111,58 +93,58 @@ public class UI {
         gc.fillRect(screenWidth - tileSize * 4, 0, 5, screenHeight);
     }
 
-    public void drawScore() {
-        String text = "Highscore";
-        int x = screenWidth - tileSize / 2 * 7;
+    private void drawScore(GraphicsContext gc) {
+        int x = screenWidth - tileSize / 2;
         int y = tileSize * 2;
+
         gc.setFill(Color.WHITE);
-        gc.setFont(Font.font("System", FontWeight.BOLD, 20));
-        gc.fillText(text, x, y);
+        gc.setFont(HUD_FONT);
+        gc.setTextAlign(TextAlignment.RIGHT);
 
-        x += tileSize / 2;
         y += tileSize / 2;
-        text = String.valueOf(score.getHighscore());
-        gc.fillText(text, x, y);
+        gc.fillText(String.valueOf(score.getHighscore()), x, y);
 
-        text = "Score";
-        x = screenWidth - tileSize / 2 * 7;
-        y += tileSize * 2;
-        gc.fillText(text, x, y);
+        y += tileSize;
+        gc.fillText(String.valueOf(score.getScore()), x, y);
 
-        text = String.valueOf(score.getScore());
-        x += tileSize / 2;
-        y += tileSize / 2;
-        gc.fillText(text, x, y);
+        gc.setTextAlign(TextAlignment.LEFT);
     }
 
-    public void drawGameOver() {
-        gc.setFill(Color.RED);
-        gc.fillRect(0, 0, screenWidth, screenHeight);
+    private void drawScoreText(GraphicsContext gc) {
+        int x = screenWidth - tileSize * 4 + 20;
+        int y = tileSize * 2;
+
+        gc.setFill(Color.WHITE);
+        gc.setFont(HUD_FONT);
+
+        gc.fillText("Highscore", x, y);
+        y += tileSize;
+        gc.fillText("Score", x, y);
+    }
+
+    //helper methods
+    private void drawTitle(String text, double y, GraphicsContext gc) {
+        gc.setFont(TITLE_FONT);
+        double x = getCenterX(text, gc);
         gc.setFill(Color.BLACK);
-        gc.setFont(Font.font("System", FontWeight.BOLD, 96));
-        String text = "Game Over";
-        double x = getCenterX(text);
-        double y = tileSize * 5;
         gc.fillText(text, x, y);
         gc.setFill(Color.WHITE);
         gc.fillText(text, x + 5, y + 5);
+    }
 
-        gc.setFont(Font.font("System", FontWeight.BOLD, 40));
-        text = "TRY AGAIN";
-        x = getCenterX(text);
-        y += tileSize * 2;
+    private void drawOption(String text, double y, boolean selected,GraphicsContext gc) {
+        gc.setFont(MENU_FONT);
+        double x = getCenterX(text, gc);
         gc.fillText(text, x, y);
-        if (gsm.getMenuNum() == 0) {
+        if (selected) {
             gc.fillText(">", x - tileSize, y);
         }
+    }
 
-        gc.setFont(Font.font("System", FontWeight.BOLD, 40));
-        text = "BACK TO MENU";
-        x = getCenterX(text);
-        y += tileSize * 2;
-        gc.fillText(text, x, y);
-        if (gsm.getMenuNum() == 1) {
-            gc.fillText(">", x - tileSize, y);
-        }
+    private double getCenterX(String text, GraphicsContext gc) {
+        textHelper.setText(text);
+        textHelper.setFont(gc.getFont());
+        double length = textHelper.getLayoutBounds().getWidth();
+        return (screenWidth - length) / 2;
     }
 }
